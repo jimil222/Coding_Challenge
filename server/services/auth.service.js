@@ -1,9 +1,12 @@
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 import { User } from "../models/index.js"
+import { validateUser } from "../validations/user.validation.js"
 
 export const signup = async (data) => {
   const { name, email, password, address } = data
+
+  validateUser(data)
 
   // check existing user
   const existingUser = await User.findOne({ where: { email } })
@@ -14,7 +17,6 @@ export const signup = async (data) => {
   // hash password
   const hashedPassword = await bcrypt.hash(password, 10)
 
-  // create user (role USER by default)
   const user = await User.create({
     name,
     email,

@@ -2,12 +2,14 @@ import bcrypt from "bcrypt"
 import { User, Store, Rating } from "../models/index.js"
 import { Op } from "sequelize"
 import sequelize from "../config/db.js"
+import { validateUser } from "../validations/user.validation.js"
 
 
 // add user
 export const addUser = async (data) => {
   const { name, email, password, address, role } = data
 
+  validateUser(data)
   if (!["ADMIN", "OWNER"].includes(role)) {
     throw new Error("Invalid role")
   }
